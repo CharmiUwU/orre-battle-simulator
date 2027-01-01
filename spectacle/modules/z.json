@@ -1,0 +1,9 @@
+{
+  "id": "z",
+  "name": "Z-Moves and trainer dances",
+  "version": "11n",
+  "settings": {
+    "COLO_Z_BODY": "@/z-body-6.bin",
+    "XD_Z_DANCE": "@/trainer-z5.bin"
+  }
+}

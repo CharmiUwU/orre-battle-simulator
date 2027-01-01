@@ -1,0 +1,109 @@
+# the simulator (host/xd/sim.inc) lets a battle of the computer's run behind its menu. Such a battle is a picture alone: the game's windows, the HP boxes and
+# the messages in them, go on as ever (a message's text runs while it is drawn) but leave no mark, and the menu's music plays on: the battle neither starts,
+# stops nor fades any music.
+diff --git a/src/game/pxdvs/GSAPI/GSmsg/sprite.cpp b/src/game/pxdvs/GSAPI/GSmsg/sprite.cpp
+index e5e1458..81a178a 100644
+--- a/src/game/pxdvs/GSAPI/GSmsg/sprite.cpp
++++ b/src/game/pxdvs/GSAPI/GSmsg/sprite.cpp
+@@ -36,6 +36,9 @@ void* memcpy(void* dst, const void* src, u32 n);
+ double tan(double x);
+ extern GSgfxLayer* _TargetLayer;
+ extern Mtx mtxIdent;
++#ifdef COLO_XD
++int colo_online_windowless(void);
++#endif
+ }
+ 
+ static SpriteWork _spriteWork[3] = {
+@@ -239,7 +242,13 @@ void spriteSetEnv(s32 layer) {
+         (*(u32*)&l->dirty[1].groups) |= 0x40;
+ 
+         l = _TargetLayer;
++#ifdef COLO_XD
++        /* port: a battle behind the simulator's menu (host/xd/sim.inc) is a picture alone: its windows go on as ever (a message's text runs
++         * while it is drawn), but leave no mark */
++        (*(u8*)&l->hw.colorUpdate) = !colo_online_windowless();
++#else
+         (*(u8*)&l->hw.colorUpdate) = 1;
++#endif
+         (*(u8*)&l->hw.alphaUpdate) = 0;
+         (*(u8*)&l->hw.zUpdate) = 1;
+         (*(u32*)&l->dirty[0].pe) |= 4;
+diff --git a/src/game/pxdvs/app/sound/sound.cpp b/src/game/pxdvs/app/sound/sound.cpp
+index 0f2ca74..5b098ad 100644
+--- a/src/game/pxdvs/app/sound/sound.cpp
++++ b/src/game/pxdvs/app/sound/sound.cpp
+@@ -40,6 +40,15 @@ void GSthreadSwitch(void);
+ 
+ }
+ 
++#ifdef COLO_XD
++/* port: 1 in a battle behind the simulator's menu (host/xd/sim.inc), which leaves the menu's music alone: it starts, stops and fades no
++ * music of its own, and waits for none */
++extern "C" int colo_online_keeps_music(void);
++#define KEEPS_MUSIC colo_online_keeps_music()
++#else
++#define KEEPS_MUSIC 0
++#endif
++
+ static u32 soundPlayEnvID;
+ static u32 soundPlayID;
+ 
+@@ -66,7 +75,7 @@ u32 soundGetBGMID(void) {
+ void soundPlayWait(u32 id);
+ 
+ s32 soundPlayME(u32 id, s32 time, s32 vol) {
+-    if (id == 0 || id >= *snd_data_number) {
++    if (id == 0 || id >= *snd_data_number || KEEPS_MUSIC) {
+         return 0;
+     }
+     (s32)GSsndPlayVolume(id, time, vol, 0);
+@@ -94,7 +103,7 @@ void soundContinueBGMEX(u32 id, u32 ms, u8 wait) {
+ }
+ 
+ u32 soundPauseBGMEX(u32 ms, u8 wait) {
+-    u32 id = soundGetBGMID();
++    u32 id = KEEPS_MUSIC ? -1U : soundGetBGMID();
+     if (id != -1U) {
+         GSsndPause(id, ms, 0);
+         if (wait == 1) {
+@@ -129,6 +138,9 @@ u8 soundSetVolume(s32 vol, s32 time) {
+ }
+ 
+ u8 soundSetVolumeID(u32 id, s32 time, s32 vol) {
++    if (id == soundPlayID && KEEPS_MUSIC) {
++        return 0;
++    }
+     return GSsndSetOriginalVolume(id, time, vol);
+ }
+ 
+@@ -161,6 +173,9 @@ s32 soundStop(u32 id, u32 time) {
+     if (id == 0 || id >= *snd_data_number) {
+         return 0;
+     }
++    if (GSsndCheckSE(id) == 0 && KEEPS_MUSIC) {
++        return 0;
++    }
+     bgm = 0;
+     if (soundPlayID == id) {
+         bgm = 1;
+@@ -216,6 +231,9 @@ static s32 _soundOpenPlay(u32 id, s32 time, s32 vol, s32 bgm) {
+     if (id == 0 || id >= *snd_data_number) {
+         return 0;
+     }
++    if ((bgm == 0 || snd_data[id].se != 1) && KEEPS_MUSIC) {
++        return 0;
++    }
+     if (bgm == 0) {
+         if (soundPlayEnvID != -1U) {
+             _soundCloseFastFadeout(soundPlayEnvID);
+@@ -232,6 +250,9 @@ static s32 _soundOpenPlay(u32 id, s32 time, s32 vol, s32 bgm) {
+ 
+ static void _soundFadeout(u32 time, s32 bgm, s32 wait) {
+     u32 id;
++    if (KEEPS_MUSIC) {
++        return;
++    }
+     if (bgm != 0) {
+         id = soundGetBGMID();
+     } else {

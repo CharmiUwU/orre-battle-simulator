@@ -1,0 +1,115 @@
+{
+ "about": "Our own choices and groups. All names are ids, all numbers National ones",
+ "items": {
+  "held": [
+   "berryjuice", "brightpowder", "whiteherb", "machobrace", "quickclaw", "mentalherb", "choiceband", "kingsrock", "silverpowder", "souldew", "deepseatooth",
+   "deepseascale", "focusband", "scopelens", "metalcoat", "leftovers", "lightball", "softsand", "hardstone", "miracleseed", "blackglasses", "blackbelt",
+   "magnet", "mysticwater", "sharpbeak", "poisonbarb", "nevermeltice", "spelltag", "twistedspoon", "charcoal", "dragonfang", "silkscarf", "shellbell",
+   "luckypunch", "metalpowder", "thickclub", "stick", "adamantorb", "bigroot", "blacksludge", "choicescarf", "choicespecs", "damprock", "destinyknot",
+   "expertbelt", "flameorb", "focussash", "gripclaw", "griseousorb", "heatrock", "icyrock", "ironball", "laggingtail", "lifeorb", "lightclay",
+   "lustrousorb", "metronome", "muscleband", "poweranklet", "powerband", "powerbelt", "powerbracer", "powerherb", "powerlens", "powerweight", "quickpowder",
+   "razorclaw", "razorfang", "shedshell", "smoothrock", "stickybarb", "toxicorb", "widelens", "wiseglasses", "zoomlens", "assaultvest", "eviolite",
+   "rockyhelmet", "weaknesspolicy", "airballoon", "redcard", "ringtarget", "bindingband", "absorbbulb", "cellbattery", "ejectbutton", "floatstone",
+   "luminousmoss", "snowball", "safetygoggles", "electricseed", "psychicseed", "mistyseed", "grassyseed", "terrainextender", "protectivepads",
+   "adrenalineorb", "heavydutyboots", "boosterenergy", "covertcloak", "loadeddice", "clearamulet", "mirrorherb", "punchingglove", "throatspray",
+   "ejectpack", "blunderpolicy", "roomservice", "utilityumbrella", "abilityshield", "rustedsword", "rustedshield", "fairyfeather", "griseouscore",
+   "adamantcrystal", "lustrousglobe", "wellspringmask", "hearthflamemask", "cornerstonemask"
+  ],
+  "berry": [
+   "cheriberry", "chestoberry", "pechaberry", "rawstberry", "aspearberry", "leppaberry", "oranberry", "persimberry", "lumberry", "sitrusberry", "figyberry",
+   "wikiberry", "magoberry", "aguavberry", "iapapaberry", "liechiberry", "ganlonberry", "salacberry", "petayaberry", "apicotberry", "lansatberry",
+   "starfberry", "enigmaberry", "babiriberry", "chartiberry", "chilanberry", "chopleberry", "cobaberry", "colburberry", "custapberry", "habanberry",
+   "jabocaberry", "kasibberry", "kebiaberry", "micleberry", "occaberry", "passhoberry", "payapaberry", "rindoberry", "rowapberry", "shucaberry",
+   "tangaberry", "wacanberry", "yacheberry", "roseliberry", "keeberry", "marangaberry"
+  ],
+  "incense": [
+   "seaincense", "laxincense", "fullincense", "oddincense", "rockincense", "roseincense", "waveincense"
+  ],
+  "plate": [
+   "dracoplate", "dreadplate", "earthplate", "fistplate", "flameplate", "icicleplate", "insectplate", "ironplate", "meadowplate", "mindplate", "skyplate",
+   "splashplate", "spookyplate", "stoneplate", "toxicplate", "zapplate", "pixieplate"
+  ],
+  "gem": [
+   "normalgem", "fightinggem", "flyinggem", "poisongem", "groundgem", "rockgem", "buggem", "ghostgem", "steelgem", "firegem", "watergem", "grassgem",
+   "electricgem", "psychicgem", "icegem", "dragongem", "darkgem", "fairygem"
+  ],
+  "drive": [
+   "dousedrive", "shockdrive", "burndrive", "chilldrive"
+  ],
+  "orb": [
+   "blueorb", "redorb"
+  ],
+  "memory": [
+   "bugmemory", "darkmemory", "dragonmemory", "electricmemory", "fairymemory", "fightingmemory", "firememory", "flyingmemory", "ghostmemory", "grassmemory",
+   "groundmemory", "icememory", "poisonmemory", "psychicmemory", "rockmemory", "steelmemory", "watermemory"
+  ]
+ },
+ "for": {
+  "lightball": ["pikachu"], "thickclub": ["cubone", "marowak", "marowakalola"], "stick": ["farfetchd", "farfetchdgalar", "sirfetchd"],
+  "luckypunch": ["chansey"], "metalpowder": ["ditto"], "quickpowder": ["ditto"], "souldew": ["latias", "latios"], "deepseatooth": ["clamperl"],
+  "deepseascale": ["clamperl"], "adamantorb": ["dialga", "dialgaorigin"], "lustrousorb": ["palkia", "palkiaorigin"],
+  "griseousorb": ["giratina", "giratinaorigin"], "rustedsword": ["zacian", "zaciancrowned"], "rustedshield": ["zamazenta", "zamazentacrowned"],
+  "dousedrive": ["genesect"], "shockdrive": ["genesect"], "burndrive": ["genesect"], "chilldrive": ["genesect"],
+  "tapuniumz": ["tapukoko", "tapulele", "tapubulu", "tapufini"], "aloraichiumz": ["raichualola"],
+  "lycaniumz": ["lycanroc", "lycanrocmidnight", "lycanrocdusk"], "ultranecroziumz": ["necrozmaduskmane", "necrozmadawnwings"],
+  "solganiumz": ["solgaleo", "necrozmaduskmane"], "lunaliumz": ["lunala", "necrozmadawnwings"], "redorb": ["groudon"], "blueorb": ["kyogre"],
+  "griseouscore": ["giratina", "giratinaorigin"], "adamantcrystal": ["dialga", "dialgaorigin"], "lustrousglobe": ["palkia", "palkiaorigin"],
+  "wellspringmask": ["ogerponwellspring"], "hearthflamemask": ["ogerponhearthflame"], "cornerstonemask": ["ogerponcornerstone"]
+ },
+ "needs": {
+  "giratinaorigin": "griseousorb", "zaciancrowned": "rustedsword", "zamazentacrowned": "rustedshield", "arceusfighting": "fistplate",
+  "arceusflying": "skyplate", "arceuspoison": "toxicplate", "arceusground": "earthplate", "arceusrock": "stoneplate", "arceusbug": "insectplate",
+  "arceusghost": "spookyplate", "arceussteel": "ironplate", "arceusfire": "flameplate", "arceuswater": "splashplate", "arceusgrass": "meadowplate",
+  "arceuselectric": "zapplate", "arceuspsychic": "mindplate", "arceusice": "icicleplate", "arceusdragon": "dracoplate", "arceusdark": "dreadplate",
+  "arceusfairy": "pixieplate", "silvallyfighting": "fightingmemory", "silvallyflying": "flyingmemory", "silvallypoison": "poisonmemory",
+  "silvallyground": "groundmemory", "silvallyrock": "rockmemory", "silvallybug": "bugmemory", "silvallyghost": "ghostmemory",
+  "silvallysteel": "steelmemory", "silvallyfire": "firememory", "silvallywater": "watermemory", "silvallygrass": "grassmemory",
+  "silvallyelectric": "electricmemory", "silvallypsychic": "psychicmemory", "silvallyice": "icememory", "silvallydragon": "dragonmemory",
+  "silvallydark": "darkmemory", "silvallyfairy": "fairymemory", "genesectdouse": "dousedrive", "genesectshock": "shockdrive", "genesectburn": "burndrive",
+  "genesectchill": "chilldrive", "groudonprimal": "redorb", "kyogreprimal": "blueorb", "necrozmaultra": "ultranecroziumz"
+ },
+ "restricted": [
+  150, 249, 250, 382, 383, 384, 483, 484, 487, 643, 644, 646, 716, 717, 718, 789, 790, 791, 792, 800, 888, 889, 890, 898, 1007, 1008, 1024
+ ],
+ "mythical": [
+  151, 251, 385, 386, 489, 490, 491, 492, 493, 494, 647, 648, 649, 719, 720, 721, 801, 802, 807, 808, 809, 893, 1025
+ ],
+ "legendary": [
+  144, 145, 146, 243, 244, 245, 377, 378, 379, 380, 381, 480, 481, 482, 485, 486, 488, 638, 639, 640, 641, 642, 645, 772, 773, 785, 786, 787, 788, 891, 892,
+  894, 895, 896, 897, 905, 1001, 1002, 1003, 1004, 1014, 1015, 1016, 1017
+ ],
+ "ultra": [
+  793, 794, 795, 796, 797, 798, 799, 803, 804, 805, 806
+ ],
+ "paradox": [
+  984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 1005, 1006, 1009, 1010, 1020, 1021, 1022, 1023
+ ],
+ "text": {
+  "zippyzap": "The user bursts at the target with electricity. This attack goes first and always is a critical hit.",
+  "splishysplash": "A big wave charged with electricity hits all opposing Pokémon. It may also leave them with paralysis.",
+  "floatyfall": "The user floats in the air and dives at the target. This may also make the target flinch.",
+  "pikapapow": "This attack never misses. The more Pikachu likes its Trainer, the greater its power.",
+  "bouncybubble": "The user attacks with bubbles of water. It gets back half the damage they do as HP.",
+  "buzzybuzz": "The user shoots a jolt of electricity at the target. It always leaves the target with paralysis.",
+  "sizzlyslide": "The user wraps itself in flames and charges at the target. It always leaves the target with a burn.",
+  "glitzyglow": "The user attacks with a wave of light, which also puts up a Light Screen for its own side.",
+  "baddybad": "The user attacks with dark power, which also puts up a Reflect for its own side.",
+  "sappyseed": "The user grows a huge stalk that drops seeds on the target. They take some of its HP every turn.",
+  "freezyfrost": "The user attacks with crystals of frozen haze. All stat changes in battle are taken back.",
+  "sparklyswirl": "The user wraps the target in a whirl of sweet scent, which also heals all status conditions of its own team.",
+  "veeveevolley": "This attack never misses. The more Eevee likes its Trainer, the greater its power."
+ },
+ "also learn": {
+  "victini": ["blueflare", "boltstrike", "glaciate"],
+  "necrozmaduskmane": ["sunsteelstrike"],
+  "necrozmadawnwings": ["moongeistbeam"],
+  "floetteeternal": ["lightofruin"],
+  "pikachu": ["zippyzap", "splishysplash", "floatyfall", "pikapapow"],
+  "eevee": ["bouncybubble", "buzzybuzz", "sizzlyslide", "glitzyglow", "baddybad", "sappyseed", "freezyfrost", "sparklyswirl", "veeveevolley"]
+ },
+ "not for sketch": [
+  "struggle", "sketch", "chatter", "revivalblessing", "terastarstorm", "behemothblade", "behemothbash", "powershift", "nihillight", "blazingtorque",
+  "wickedtorque", "noxioustorque", "combattorque", "magicaltorque", "zippyzap", "splishysplash", "floatyfall", "pikapapow", "bouncybubble", "buzzybuzz",
+  "sizzlyslide", "glitzyglow", "baddybad", "sappyseed", "freezyfrost", "sparklyswirl", "veeveevolley"
+ ]
+}

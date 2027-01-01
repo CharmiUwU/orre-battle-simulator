@@ -1,0 +1,9 @@
+Spectacle 11n: converters, changes of the game and builder.
+
+From https://github.com/CharmiUwU/orre-spectacle, commit 46b4f81dbab6bbf315c05b011d8402b630587dbe: the files of its gameplay download without its
+documents. Its tests, its story edition and its packs for the stock launcher are not here.
+
+Nothing in this folder is changed, so conversions that Spectacle 11n has finished are used again. What this edition changes in the game is in
+../game, and its own tools are in ../tools.
+
+910 files. SHA256 of the sorted list "checksum, two spaces, name": 98c23a514d4f8c5781dda075ad0fc7135822d790ae895b33e4e9ee947d465a8b

@@ -1,0 +1,39 @@
+# port: the simulator (host/xd/sim.inc) runs one battle after the other in VS MODE's battle floor. Its own menu shows who fights and who has won, so the game's
+# cards of both players, the choosing of Pokemon and the screen of the result are left out: a battle is there about fifteen seconds earlier.
+diff --git a/src/game/menuToolBattle.cpp b/src/game/menuToolBattle.cpp
+index 7ca5c2b..187f37b 100644
+--- a/src/game/menuToolBattle.cpp
++++ b/src/game/menuToolBattle.cpp
+@@ -64,6 +64,8 @@ static void _menuCB_FlashEnd_WINLOSE() {
+ /* online (host/xd/online.c): the screens around the battle show each game's own player first; the result is theirs */
+ extern "C" void colo_online_screens(s32 stage);
+ extern "C" s32 colo_online_result(s32 result);
++/* the simulator (host/xd/sim.inc): battle after battle, without these screens; its menu shows who fights and who has won */
++extern "C" int colo_online_straight(void);
+ #endif
+ 
+ static void _menuCB_FlashStart_WINLOSE() {
+@@ -171,6 +173,23 @@ void menuToolBattleMain(void) {
+     status = (u8*)savedataGetStatus(0, 2);
+     saved = status[0x959];
+     status[0x959] = 0;
++#ifdef COLO_XD
++    while (colo_online_straight()) {
++        colo_online_screens(0);
++        menuCBBios_CurrentlyWorkingToolBattleSet(1);
++        _CB.disconnected = 0;
++        GSfsysFree(0x14);
++        GSresFreeGroup(0x14);
++        colo_online_screens(1);
++        _CB.battleActive = 1;
++        _CB.result = (s32)menuCB_Battle(&_CB);
++        _CB.battleActive = 0;
++        _menuCB_FlashStart(false);
++        colo_online_screens(2);
++        menuCBBattleEndSetPokemonHP();
++        menuCB_BattleResult(&_CB);   /* (waits for the next one) */
++    }
++#endif
+     while (loop) {
+ #ifdef COLO_XD
+         colo_online_screens(0);

@@ -1,0 +1,28 @@
+# A message in the battle's menus that waits for a button ("... has no energy left for battle!", no PP left) kept a given-in battle going
+# until one was pressed: the menus close by themselves then (menu.cpp), and now such a message goes with them.
+diff --git a/src/game/menuFight.cpp b/src/game/menuFight.cpp
+index 5597ca1..21ef77a 100644
+--- a/src/game/menuFight.cpp
++++ b/src/game/menuFight.cpp
+@@ -3,6 +3,7 @@ extern "C" {
+ unsigned int colo_gen4_unusable_message(unsigned int check);
+ unsigned int colo_menu_status_name(void* name, unsigned short faceId);
+ unsigned int colo_online_whose(unsigned int name);   /* (host/xd/sim.inc: whose Pokemon it is, with two people at one screen) */
++int colo_online_closes_menu(void);   /* (host/xd/online.c) */
+ signed int GSmsgPrintFit(signed int layer, signed int x, signed int y, signed short maxW, unsigned int color, unsigned int msg);
+ }
+ #pragma defer_codegen on
+@@ -828,6 +829,13 @@ static bool isImasugu(void)
+ 
+ static bool _menuFightCheckTimeOut(void)
+ {
++#ifdef COLO_XD
++    /* port: the menus close under the player who chooses (given in, the time up, the battle over: menu.cpp), and with them a message
++     * that waits there for a button */
++    if (colo_online_closes_menu()) {
++        return true;
++    }
++#endif
+     if (fightFloorIsNowEncountTuusinTaisen(0)) {
+         if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1) {
+             return true;

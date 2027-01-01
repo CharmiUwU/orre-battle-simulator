@@ -1,0 +1,18 @@
+# A message that names a trainer by class and name begins with the name when there is no class.
+diff --git a/src/game/pxdvs/GSAPI/GSmsg/GSmsg.cpp b/src/game/pxdvs/GSAPI/GSmsg/GSmsg.cpp
+index 8dc7bf3..66566f6 100644
+--- a/src/game/pxdvs/GSAPI/GSmsg/GSmsg.cpp
++++ b/src/game/pxdvs/GSAPI/GSmsg/GSmsg.cpp
+@@ -1861,6 +1861,12 @@ static inline u8 _msgCallCtrlFunc(MSG_TASK_WORK* t, u32 code)
+     if (e->func != 0) {
+         result = e->func(t);
+         mode = e->mode;
++#ifdef COLO_XD
++        /* port: a trainer of no class (0x22), as a player or a hero is: no blank stands before the name either */
++        if (code == 0x22 && (result == 0 || *(u16*)result == 0) && *(u16*)t->ip == ' ') {
++            t->ip += 2;
++        }
++#endif
+         if (mode != 0 && result != 0) {
+             switch (mode) {
+             case 1:

@@ -1,0 +1,66 @@
+# the simulator's pause menu (host/xd/sim.inc) lets a player give in while their own battle menus are open. Those close as backed out of
+# (colo_online_closes_menu), and the menu loops then have to choose for the player, as when the time to choose is up; the giving in replaces that choice.
+diff --git a/src/game/pxdvs/app/fight/fightMenu.cpp b/src/game/pxdvs/app/fight/fightMenu.cpp
+index 0dbe19d..38502cb 100644
+--- a/src/game/pxdvs/app/fight/fightMenu.cpp
++++ b/src/game/pxdvs/app/fight/fightMenu.cpp
+@@ -158,7 +158,14 @@ void menuFightSetSeqOut(void);
+  * nothing). The battle itself is still the link battle: only what the menus look like goes by this. */
+ extern "C" int colo_online_own_menus(void);
+ static inline u8 fightMenuIsSecret(void) { return fightFloorIsNowEncountTuusinTaisen(0) && !colo_online_own_menus(); }
++/* The player gives in while their menus are open (colo_online_closes_menu closes them): as when the time to choose is up, the menu
++ * loops below go on with a choice made for them, which the giving in then replaces. Without this they opened the menu again, for ever. */
++extern "C" int colo_online_gives_in(void);
++static inline bool fightMenuChoiceIsOver(void) {
++    return colo_online_gives_in() || (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1);
++}
+ #else
++#define fightMenuChoiceIsOver() (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1)
+ static inline u8 fightMenuIsSecret(void) { return fightFloorIsNowEncountTuusinTaisen(0); }
+ #endif
+ s32 menuFightOpenPokemon(FIGHT_TRAINER*, FightOutPokemon*, u16, u8, u8);
+@@ -845,7 +852,7 @@ s16 fightMenuFightTrainerGcHeroSelectIrekaeFightPokemon(FIGHT_TRAINER* trainer,
+         fail:
+             return -2;
+         }
+-        if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1) {
++        if (fightMenuChoiceIsOver()) {
+             goto timeout;
+         }
+         if (fightMenuIsSecret() && nested == 0) {
+@@ -877,7 +884,7 @@ s16 fightMenuFightTrainerGcHeroSelectIrekaeFightPokemon(FIGHT_TRAINER* trainer,
+         if (fightGetFightResultId() == 1) {
+             goto fail;
+         }
+-        if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1 && sel < 0) {
++        if (fightMenuChoiceIsOver() && sel < 0) {
+         timeout:
+             if (nested == 0) {
+                 return fightTrainerTimeOutSelectIrekaeFightPokemon(trainer, p, id);
+@@ -1009,7 +1016,7 @@ u32 fightMenuFightTrainerGcHeroOpenMenu(FIGHT_TRAINER* trainer, u16 id, u8 cance
+             fightTrainerAllInitFightActionBuff(trainer);
+             goto end;
+         }
+-        if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1) {
++        if (fightMenuChoiceIsOver()) {
+         timeout:
+             fightOutPokemonInitFightActionBuff(p);
+             fightTrainerTimeOutSelectFightAction(trainer, p, id);
+@@ -1028,7 +1035,7 @@ u32 fightMenuFightTrainerGcHeroOpenMenu(FIGHT_TRAINER* trainer, u16 id, u8 cance
+                 menuFightCloseTop(1);
+                 goto result;
+             }
+-            if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1 && top < 0) {
++            if (fightMenuChoiceIsOver() && top < 0) {
+                 fightMenuFightOutPokemonSetStatusMenuActiveFlag(p, id, 0);
+                 menuFightCloseTop(1);
+                 goto timeout;
+@@ -1042,7 +1049,7 @@ u32 fightMenuFightTrainerGcHeroOpenMenu(FIGHT_TRAINER* trainer, u16 id, u8 cance
+                 menuFightCloseTop(1);
+                 goto result;
+             }
+-            if (fightFloorIsUseFightTimerCommand(0) == 1 && fightTimerCommandIsOver() == 1 && result != 0) {
++            if (fightMenuChoiceIsOver() && result != 0) {
+                 fightMenuFightOutPokemonSetStatusMenuActiveFlag(p, id, 0);
+                 menuFightCloseTop(1);
+                 goto timeout;

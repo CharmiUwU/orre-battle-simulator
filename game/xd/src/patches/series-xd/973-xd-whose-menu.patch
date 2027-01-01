@@ -1,0 +1,31 @@
+# With two people at one screen the name over a battle menu also says whose Pokemon it is (host/xd/sim.inc).
+diff --git a/src/game/menuFight.cpp b/src/game/menuFight.cpp
+index 91923fa..17e680b 100644
+--- a/src/game/menuFight.cpp
++++ b/src/game/menuFight.cpp
+@@ -2,6 +2,7 @@
+ extern "C" {
+ unsigned int colo_gen4_unusable_message(unsigned int check);
+ unsigned int colo_menu_status_name(void* name, unsigned short faceId);
++unsigned int colo_online_whose(unsigned int name);   /* (host/xd/sim.inc: whose Pokemon it is, with two people at one screen) */
+ signed int GSmsgPrintFit(signed int layer, signed int x, signed int y, signed short maxW, unsigned int color, unsigned int msg);
+ }
+ #pragma defer_codegen on
+@@ -1574,7 +1575,7 @@ void menuFightDrawCmdMsg(tagWINDOW_WORK* window, tagSPRITE_WORK* sprite)
+     switch (sprite->id) {
+     case 0x137: {
+         void* a = windowGetAllocPtr(window);
+-        msgctrlSetValue(0x36, colo_menu_status_name(a, 0));
++        msgctrlSetValue(0x36, colo_online_whose(colo_menu_status_name(a, 0)));
+         msg = 0x42c3;
+         break;
+     }
+@@ -1583,7 +1584,7 @@ void menuFightDrawCmdMsg(tagWINDOW_WORK* window, tagSPRITE_WORK* sprite)
+         WazaWork* work = (WazaWork*)windowGetFreeWork(window);
+         switch (work->state) {
+         case 0:
+-            msgctrlSetValue(0x36, alloc[0]);
++            msgctrlSetValue(0x36, colo_online_whose(alloc[0]));
+             msg = 0x42c3;
+             break;
+         case 1:

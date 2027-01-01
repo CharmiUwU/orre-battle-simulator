@@ -1,0 +1,205 @@
+/* Battle 100: the mountain, the start of a climb, the trainer before and after a battle, records and hall of fame. */
+
+:root, [data-tone=blue] { --sky-1: #12225e; --sky-2: #1c3a8e; --sky-3: #27479c; --sky-4: #1d3577; --cloud-1: #dfe8fb; --cloud-2: #5b7bc9; }
+[data-tone=violet] { --sky-1: #1c1448; --sky-2: #33246f; --sky-3: #45338c; --sky-4: #302264; --cloud-1: #e4dbf8; --cloud-2: #7560bd; }
+[data-tone=teal] { --sky-1: #0a3950; --sky-2: #125a74; --sky-3: #1b6f80; --sky-4: #135060; --cloud-1: #d9f1f0; --cloud-2: #3f95a5; }
+[data-tone=ember] { --sky-1: #320f1c; --sky-2: #5e1d22; --sky-3: #7c2b27; --sky-4: #521a1d; --cloud-1: #f6ded0; --cloud-2: #a5503f; }
+[data-tone=steel] { --sky-1: #17203f; --sky-2: #2a3863; --sky-3: #3a4a7c; --sky-4: #2a365f; --cloud-1: #e3e8f6; --cloud-2: #6b7cb2; }
+
+.climb-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(176deg, var(--sky-1) 0 46%, var(--sky-2) 46.1%); }
+.screen:not([data-name=hundred]) > * > .climb-sky::after { content: ""; position: absolute; inset: 0; background: url("../art/hexagons.svg") 50% 0 / 5.2rem auto; }
+
+.mt-view { position: absolute; right: 0; bottom: -.95rem; width: 34rem; height: 36rem; }
+.mt-view svg { width: 100%; height: 100%; overflow: visible; }
+.mt-row { position: absolute; }
+.mt-path { transition: fill .1s linear; }
+.mt-zone.on .mt-path { fill: var(--orange); }
+.mt-sign text { font: 800 26px var(--f-head); text-anchor: middle; fill: #fff; }
+.mt-sign.on > path:first-child { fill: #fff; }
+.mt-sign.on .mt-sign-face { fill: var(--orange); }
+.mt-sign.on text { fill: var(--ink); }
+.mt-sign.none { opacity: .4; }
+.mt-spot { fill: #0b1024; stroke: #6f80bd; stroke-width: 2; }
+.mt-spot.met { fill: #44548f; stroke: #fff; }
+.mt-spot.won { fill: #fff; stroke: var(--ink); }
+.mt-spot.master { stroke: #ffd21f; stroke-width: 3; }
+.mt-spot.master.won { fill: #ffd21f; stroke: var(--ink); }
+.mt-spot.here { fill: var(--orange); stroke: #fff; stroke-width: 3; }
+.mt-here { transition: transform .18s ease-out; }
+.mt-pin { fill: var(--orange); stroke: #fff; stroke-width: 3; stroke-linejoin: miter; }
+
+/* ---- the panel beside the mountain ---- */
+
+.climb { position: relative; z-index: 1; width: 32rem; height: 100%; display: flex; flex-direction: column; gap: .7rem; }
+.climb-panel, .climb-order-plate, .climb-start-rules, .climb-start-team { --face: var(--night); }
+.climb-panel { flex: 1; min-height: 0; padding: 1rem 1.3rem; display: flex; flex-direction: column; gap: .8rem; }
+.climb-panel > .facts { margin-top: auto; justify-content: space-between; gap: 0 1rem; }
+.climb-panel .fact { flex-direction: row; align-items: baseline; gap: .5rem; }
+.climb-panel .fact b { font-size: 1.45rem; }
+.climb-head { display: flex; align-items: center; gap: .8rem; height: 2.3rem; }
+.climb-head > .cap { flex: 1; min-width: 0; font-size: 2rem; padding-bottom: .1em; white-space: nowrap; overflow: hidden; }
+.climb-count { font-size: 1.15rem; color: var(--dim); white-space: nowrap; }
+.climb-count b { font-size: 2.3rem; color: #fff; }
+.climb-text { font-size: 1.25rem; line-height: 1.5; }
+.climb-foe { flex: 1; min-height: 0; display: flex; gap: 1.2rem; align-items: stretch; }
+.climb-foe .pic-trainer { flex: 0 0 9.4rem; background: linear-gradient(var(--line-soft), var(--steel-lo)); clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem); }
+.climb-foe .pic-trainer img { object-fit: cover; object-position: 50% 0; }
+.climb-who { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: .3rem; }
+.climb-class { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: 1.25rem; color: var(--dim); }
+.climb-name { width: 100%; font-size: 2.9rem; line-height: 1.15; text-transform: uppercase; overflow: hidden; }
+.climb-scene-foe .pic.none { display: none; }
+.climb-title { display: flex; align-items: baseline; gap: .8rem; margin-bottom: .4rem; }
+.climb-title .cap { font-size: 1.35rem; color: var(--line); }
+.climb-title .small { color: var(--dim); }
+.climb-buttons { display: flex; gap: .7rem; height: 3.6rem; align-items: center; }
+.climb-buttons .well { min-width: 0; }
+.climb-rules { margin-bottom: .9rem; max-width: 34rem; }
+.climb-six { display: flex; justify-content: space-between; --size: 4.4rem; }
+.climb-balls { display: inline-flex; gap: .25rem; }
+.climb-balls i { width: 1.6rem; height: 1.6rem; }
+.climb-balls svg { width: 100%; height: 100%; }
+.climb-balls svg > :nth-child(1), .climb-balls svg > :nth-child(4) { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.climb-balls svg > :nth-child(2) { fill: #e23a3a; stroke: var(--ink); stroke-width: 2; }
+.climb-balls svg > :nth-child(3) { fill: var(--ink); }
+.climb-balls .none { opacity: .25; filter: grayscale(1); }
+
+.climb-zone-sign { flex: none; width: 2.3rem; height: 2.4rem; display: grid; place-items: center; background: var(--orange); color: var(--ink); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.climb-zone-sign b { font-size: 1.5rem; line-height: 1; padding-bottom: .1em; }
+.climb-zone-list { flex: 1; display: grid; grid-auto-rows: 1fr; gap: .15rem; min-height: 0; }
+.climb-zone-line { display: grid; grid-template-columns: 2.5rem 9rem minmax(0, 1fr) 1.2rem; align-items: center; gap: .6rem; padding: 0 .7rem; background: #111a3c; color: var(--dim); font-size: 1.1rem; }
+.climb-zone-line .num { font-size: 1.25rem; text-align: right; }
+.climb-zone-line b { font-size: 1.4rem; line-height: 1; padding-bottom: .1em; white-space: nowrap; }
+.climb-zone-line span:nth-child(3) { white-space: nowrap; overflow: hidden; }
+.climb-zone-line.won b, .climb-zone-line.won .num { color: #fff; }
+.climb-zone-line.here { background: var(--orange); color: var(--ink); }
+.climb-zone-mark { width: 1rem; height: 1.1rem; background: #44548f; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.climb-zone-line.won .climb-zone-mark { background: #fff; }
+.climb-zone-mark.master { width: 1.25rem; height: 1.35rem; margin-left: -.12rem; }
+.climb-zone-line.won .climb-zone-mark.master { background: #ffd21f; }
+.climb-zone-line.here .climb-zone-mark { background: var(--ink); }
+
+/* ---- the start of a climb ---- */
+
+.climb-start { height: 100%; display: flex; flex-direction: column; gap: .7rem; }
+.climb-start-rules { flex: 1; min-height: 0; padding: .4rem .6rem; display: flex; flex-direction: column; justify-content: space-around; }
+.climb-start-rules .line { min-height: 2.9rem; }
+.climb-start-rules .line-label { flex-basis: 11rem; }
+.climb-start-team { padding: .8rem 1.4rem .7rem; }
+.climb-start-six { display: flex; justify-content: space-around; --size: 6rem; }
+.climb-start-foot { display: flex; align-items: center; gap: .8rem; margin-top: .7rem; }
+.climb-start-said { flex: 1; display: flex; align-items: center; gap: .7rem; font-size: 1.15rem; line-height: 1.3; }
+
+/* ---- a trainer face to face ---- */
+
+.climb-scene { position: fixed; inset: 0; z-index: -1; }
+.climb-scene .pic { width: 100%; height: 100%; }
+.climb-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--sky-1) 0 41%, rgba(5, 7, 15, .14) 41.1%); }
+.climb-scene-foe { position: absolute; right: 6.5rem; bottom: 8.4rem; width: 21rem; height: 22rem; z-index: -1; }
+.climb-scene-foe .pic { width: 100%; height: 100%; }
+.climb-scene-foe img { object-position: 50% 100%; }
+.climb-meeting { position: absolute; right: var(--side); bottom: .3rem; width: 39rem; display: flex; flex-direction: column; gap: .5rem; }
+.climb-speech { --face: var(--night); --edge: var(--line); padding: 1.5rem 1.6rem 1rem; min-height: 6.6rem; }
+.climb-speech p { font-size: 1.45rem; line-height: 1.4; }
+.climb-speech .climb-speech-hint { margin-top: .4rem; font-size: 1.15rem; color: var(--dim); }
+.climb-speech-name { position: absolute; left: 1rem; top: -1.15rem; display: flex; align-items: center; gap: .6rem; height: 2.3rem; padding: 0 1.1rem; background: var(--line); color: var(--ink); font-size: 1.1rem; clip-path: polygon(.6rem 0, 100% 0, 100% calc(100% - .6rem), calc(100% - .6rem) 100%, 0 100%, 0 .6rem); }
+.climb-speech-name b { font-size: 1.6rem; text-transform: uppercase; line-height: 1; padding-bottom: .1em; }
+.climb-meeting-foot { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; height: 3.6rem; font-size: 1.2rem; white-space: nowrap; }
+.climb-meeting-foot > .climb-balls { padding: .35rem .6rem; background: var(--night); }
+
+.climb-order-plate { width: 24rem; height: 100%; padding: .8rem .9rem; }
+.climb-order { height: 100%; display: flex; flex-direction: column; gap: .3rem; }
+.climb-order-head { display: flex; align-items: baseline; gap: .8rem; padding: 0 .3rem .2rem; }
+.climb-order-head .cap { font-size: 1.7rem; }
+.climb-order-head .small { color: var(--dim); }
+.climb-order-line { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.6rem 3.4rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: 0 .8rem; background: #16204a; --size: 3.4rem;
+  clip-path: polygon(.5rem 0, 100% 0, 100% calc(100% - .5rem), calc(100% - .5rem) 100%, 0 100%, 0 .5rem); }
+.climb-order-line > .num { font-size: 1.6rem; text-align: center; }
+.climb-order-line b { font-size: 1.5rem; line-height: 1.15; overflow: hidden; }
+.climb-order-line .types { flex-direction: column; gap: .15rem; }
+.climb-order-line .type { min-width: 0; width: 4.9rem; padding-left: .2rem; padding-right: .2rem; font-size: 1rem; }
+.climb-order-line.waits { background: #0d142c; color: var(--dim); }
+.climb-order-line.waits .face { filter: grayscale(1) brightness(.6); }
+.climb-order-line.on { background: var(--orange); color: var(--ink); }
+
+.climb-after { width: 25rem; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.climb-after-word b { display: block; font-size: 5.4rem; line-height: .95; text-transform: uppercase; }
+.climb-after-word .cap { font-size: 2.2rem; }
+.climb-word-win { color: #ffd21f; } .climb-word-lose { color: #ff6d63; } .climb-word-draw { color: var(--line); }
+.climb-after-tell { font-size: 1.3rem; line-height: 1.45; }
+.climb-after-team { display: flex; gap: .6rem; --size: 5rem; }
+.climb-after-team.many { gap: .45rem; --size: 3.7rem; }
+
+/* ---- hall of fame and records ---- */
+
+.hall { height: 100%; display: flex; flex-direction: column; gap: .8rem; }
+.hall .tab-row { flex: none; position: relative; z-index: 1; }
+.hall-body { flex: 1; min-height: 0; display: flex; gap: .9rem; }
+.hall-none { margin: auto; text-align: center; font-size: 1.3rem; line-height: 1.6; }
+.hall-none .cap { display: block; margin: 1rem 0 .4rem; font-size: 2.2rem; }
+.hall-none .climb-balls i { width: 2.6rem; height: 2.6rem; }
+.longlist-hall { flex: 0 0 19rem; }
+.hall-line { display: flex; align-items: center; gap: 1rem; padding: 0 1.1rem; }
+.hall-line > .num { flex: 0 0 2.2rem; font-size: 2rem; text-align: right; color: var(--line); }
+.hall-line b { display: block; font-size: 1.4rem; line-height: 1.2; }
+.hall-line small { display: block; font-size: 1rem; color: var(--dim); white-space: nowrap; }
+.longlist.on .hall-line.on * { color: var(--ink); }
+.hall-view { --cut: 1.1rem; --edge: var(--line); --face: var(--ink); position: relative; flex: 1; min-width: 0; }
+.hall-view > .pic-stage { position: absolute; inset: .45rem .45rem 4.7rem; clip-path: polygon(.8rem 0, 100% 0, 100% 100%, 0 100%, 0 .8rem); }
+.hall-team { position: absolute; left: .6rem; right: .6rem; bottom: 5.2rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .2rem; text-align: center; }
+.hall-team .pic { width: 118%; margin-left: -9%; aspect-ratio: 1; }
+.hall-team b { font-size: 1.3rem; line-height: 1.5; overflow: hidden; -webkit-text-stroke: .3rem var(--ink); paint-order: stroke fill; }
+.hall-view > .facts { position: absolute; left: 1.3rem; right: 1.3rem; bottom: .8rem; justify-content: space-between; }
+.hall-kinds { position: relative; z-index: 1; width: 32rem; display: flex; flex-direction: column; gap: .8rem; }
+.longlist-kinds { flex: none; }
+.hall-body .longlist-side:has(.off), .hall-body .mt-far { display: none; }
+.longlist-kinds .hall-line > span { flex: 1; }
+.hall-facts { --face: var(--night); flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); align-content: space-evenly; padding: .6rem 0 .6rem 1.6rem; }
+.hall-facts .fact b { font-size: 2.6rem; line-height: 2.7rem; }
+.hall-facts .fact:first-child b { color: #ffd21f; }
+
+/* ---- narrow pictures: 16:10, 3:2 and 4:3 ---- */
+
+@media (max-aspect-ratio: 7/4) {
+  .climb { width: 21.4rem; }
+  .climb-panel { padding: .8rem .9rem; }
+  .climb-head > .cap { font-size: 1.6rem; }
+  .climb-count b { font-size: 1.8rem; }
+  .climb-foe { gap: .8rem; }
+  .climb-foe .pic-trainer { flex-basis: 7rem; }
+  .climb-name { font-size: 2.2rem; }
+  .climb-panel > .facts { gap: .3rem .8rem; }
+  .climb-panel .fact { flex-direction: column; gap: 0; }
+  .climb-six { --size: 3rem; }
+  .climb-buttons { gap: .3rem; }
+  .climb-buttons .btn { padding: .3rem .4rem; }
+  .climb-buttons .well { min-width: 0; padding: 0 .6rem; }
+  .climb-buttons .btn b { font-size: 1.3rem; }
+  /* the first of two has room; the first of three has not */
+  .climb-buttons .btn.main:nth-last-child(2) b { font-size: 1.75rem; }
+  .climb-buttons .btn.main:nth-last-child(2) .well { min-width: 7rem; }
+  .climb-zone-line { grid-template-columns: 2rem minmax(0, 1fr) 1.2rem; }
+  .climb-zone-line span:nth-child(3) { display: none; }
+  .climb-start-six { --size: 5.4rem; }
+  .climb-meeting { width: 28rem; }
+  .climb-scene-foe { right: 1rem; width: 18rem; }
+  .climb-order-plate { width: 21rem; }
+  .climb-after { width: 20.5rem; }
+  .climb-after-word b { font-size: 4.4rem; }
+  .climb-after-tell { max-width: 19rem; }
+  .climb-after-team { gap: .45rem; --size: 4rem; }
+  .climb-after-team.many { gap: .3rem; --size: 2.9rem; }
+  .climb-after .facts { gap: .3rem 1.1rem; }
+  .longlist-hall { flex-basis: 14rem; }
+  .hall-line { gap: .7rem; padding: 0 .7rem; }
+  .hall-line > .num { flex-basis: 1.6rem; }
+  .hall-view > .pic-stage { bottom: 7.2rem; }
+  .hall-team { bottom: 7.9rem; }
+  .hall-view > .facts > :last-child { flex-basis: 100%; }
+  .hall-kinds { width: 21.4rem; }
+  .hall-facts { padding: .6rem 0 .6rem 1rem; }
+  .hall-facts .fact b { font-size: 2rem; line-height: 2.1rem; }
+}
+
+@media (max-aspect-ratio: 3/2) {
+  .mt-view { width: 29rem; height: 30.7rem; right: -.6rem; }
+}

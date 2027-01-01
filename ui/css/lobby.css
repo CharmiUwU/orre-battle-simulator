@@ -1,0 +1,170 @@
+/* Online battles: the lobby over the set-up screen's look, who fights, and the score. */
+
+.room-code { display: flex; align-items: center; gap: .7rem; height: 2.4rem; padding: 0 1rem; background: var(--line); color: var(--ink); font-size: 1.05rem; white-space: nowrap;
+  clip-path: polygon(.5rem 0, 100% 0, 100% calc(100% - .5rem), calc(100% - .5rem) 100%, 0 100%, 0 .5rem); }
+.room-code b { font-size: 1.8rem; line-height: 1; padding-bottom: .1em; letter-spacing: .04em; }
+
+/* ---- two players face to face ---- */
+
+.lobby .corner { bottom: 1rem; }
+.lobby .corner .pic-trainer { height: 13.4rem; width: 11rem; bottom: -1.2rem; }
+.lobby .corner-one .pic-trainer { left: 1.4rem; }
+.lobby .corner-two .pic-trainer { right: 1.4rem; }
+.lobby .corner-team { min-height: 1.5rem; }
+.lobby .corner-six .octa { min-height: 0; }
+.lobby .pill, .fighters .pill { color: #fff; }
+.lobby .corner.trouble .corner-team { color: #ff9aa4; }
+.lobby .corner.trouble.on .corner-team { color: var(--ink); }
+.place-name { flex: 1; min-width: 0; overflow: hidden; }
+.place-name b { font-size: 1.9rem; padding-bottom: .1em; }
+.lobby .poster .versus-sign { top: 3.7rem; }
+.lobby .poster .versus-sign.below { top: 4.9rem; }
+.lobby .poster .versus-sign.score { font-size: 5.8rem; white-space: nowrap; }
+.games { position: absolute; left: 0; right: 0; top: 3.5rem; text-align: center; font: 800 1.5rem/1 var(--f-head); text-transform: uppercase; -webkit-text-stroke: .35rem var(--ink); paint-order: stroke fill; }
+.you { position: absolute; right: .9rem; top: .45rem; font-size: 1rem; color: var(--dim); }
+.corner-two .you { right: 5.6rem; }
+.corner.on .you { color: var(--ink); }
+.corner.is-ready .corner-plate { --edge: var(--green); }
+.ready-sign { position: absolute; z-index: 2; bottom: calc(100% - .2rem); font-size: 4.2rem; line-height: 1; text-transform: uppercase; color: var(--green); -webkit-text-stroke: .7rem var(--ink); paint-order: stroke fill; transform: skewX(-10deg) rotate(-4deg); visibility: hidden; }
+.corner-one .ready-sign { left: 6.6rem; }
+.corner-two .ready-sign { right: 6.6rem; }
+.is-ready .ready-sign { visibility: visible; animation: stamp .14s cubic-bezier(.2, .8, .3, 1); }
+@keyframes stamp { from { transform: skewX(-10deg) rotate(-4deg) scale(1.8); opacity: 0; } }
+
+/* What a player says, in front of their trainer: between the two and above them stand the VS, the score and the stage's name. */
+.speech { --to: -50%; position: absolute; z-index: 3; bottom: calc(100% + 2.9rem); width: max-content; max-width: 13.4rem; padding: .95rem .9rem .5rem; background: #fff; color: var(--ink); text-align: center; visibility: hidden; transform: translateX(var(--to));
+  clip-path: polygon(0 1rem, .5rem .5rem, calc(50% - .6rem) .5rem, 50% 0, calc(50% + .6rem) .5rem, calc(100% - .5rem) .5rem, 100% 1rem, 100% calc(100% - .5rem), calc(100% - .5rem) 100%, .5rem 100%, 0 calc(100% - .5rem)); }
+.speech.is { visibility: visible; animation: says .14s cubic-bezier(.2, .8, .3, 1); }
+@keyframes says { from { transform: translateX(var(--to)) scale(.6); opacity: 0; } }
+.speech b { display: block; font-size: 1.3rem; line-height: 1.35rem; }
+.corner-one .speech { left: 6.9rem; }
+.corner-two .speech { right: 6.9rem; --to: 50%; }
+
+.half { position: absolute; inset: 0; background: var(--deep) url("../art/hexagons.svg") 50% 50% / 5.2rem auto; }
+.half .pic-stage { position: absolute; inset: 0; }
+.half > .icon { position: absolute; left: 25%; top: 40%; width: 7rem; height: 7rem; margin: -3.5rem; color: var(--line); }
+.half-two > .icon { left: 75%; }
+.half-one { clip-path: polygon(0 0, calc(50% + 4rem) 0, calc(50% - 4rem - var(--dot) * 2) 100%, 0 100%); }
+.half-two { clip-path: polygon(calc(50% + 4rem + var(--dot) * 2) 0, 100% 0, 100% 100%, calc(50% - 4rem) 100%); }
+
+.asked { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 2.7rem; display: none; align-items: center; gap: .9rem; padding: 0 1.2rem; background: var(--ember); border-bottom: calc(var(--dot) * 2) solid var(--orange); font-size: 1.15rem; white-space: nowrap; }
+.asked.is { display: flex; }
+.asked > b { font-size: 1.35rem; color: var(--orange-hi); }
+.asked > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; }
+.asked-key { display: flex; align-items: center; gap: .5rem; }
+.cut-off { position: absolute; z-index: 4; inset: .45rem; display: none; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; background: rgba(5, 7, 15, .84); font-size: 1.2rem; clip-path: polygon(.8rem 0, 100% 0, 100% calc(100% - .8rem), calc(100% - .8rem) 100%, 0 100%, 0 .8rem); }
+.cut-off.is { display: flex; }
+.cut-off b { font-size: 3rem; }
+.lobby .poster-foot { align-items: center; gap: .9rem; min-height: 3.6rem; }
+.lobby .poster-foot .btn .well { min-width: 7rem; }
+.lobby .poster-foot .ready .well { min-width: 15rem; }
+.making { display: flex; align-items: center; gap: .9rem; }
+.making b { font-size: 1.6rem; }
+
+/* A dialog with many short answers has two columns. */
+.dialog-box:has(.in-two) { min-width: 44rem; }
+.dialog-box .in-two { display: none; }
+.dialog-box:has(.in-two) .dialog-items { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .6rem; }
+.dialog-box:has(.in-two) .pick { height: 2.6rem; padding: 0 .6rem 0 2.8rem; }
+.dialog-box:has(.in-two) .pick b { font-size: 1.45rem; }
+.dialog-box:has(.in-two) .pick::before { left: .8rem; }
+
+/* ---- waiting, and the way to a room ---- */
+
+.awaited .corner-plate { --edge: var(--line); }
+.awaited .corner-plate > span:not(.pill) { font-size: 1.05rem; line-height: 1.3rem; }
+.poster:has(.awaited) .half-two > .icon { display: none; }
+.awaited-code { display: block; font-size: 3.9rem; line-height: 3.35rem; margin-bottom: .2rem; letter-spacing: .05em; white-space: nowrap; color: var(--line); }
+.awaiting { position: absolute; right: 1rem; bottom: calc(100% + 3.4rem); width: 15rem; display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; }
+.awaiting b { font-size: 1.9rem; line-height: 2rem; -webkit-text-stroke: .4rem var(--ink); paint-order: stroke fill; }
+.lobby-opening { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; }
+.lobby-opening b { font-size: 2.4rem; }
+.lobby-guide { display: flex; flex-direction: column; }
+.steps { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
+.step { --cut: 1rem; --edge: var(--line-soft); --face: var(--ink); flex: 1; min-height: 0; display: flex; align-items: center; gap: 1.8rem; padding: .3rem 2rem .4rem 1.4rem; }
+.step-number { flex: none; width: 5rem; height: 5.7rem; display: grid; place-items: center; font-size: 3.4rem; line-height: 1; padding-bottom: .1em; color: var(--ink); background: var(--line); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.step .cap { display: block; font-size: 2rem; margin-bottom: .3rem; }
+.step p { font-size: 1.2rem; line-height: 1.45; color: var(--dim); }
+.steps-foot { margin-top: .8rem; justify-content: flex-end; padding-bottom: .3rem; }
+
+.lobby-rules .settings-lines { height: 100%; }
+.lobby-rules .line { min-height: 3.7rem; }
+.lobby-rules .line-label { flex-basis: 24%; }
+.lobby-rules-foot { margin-top: auto; padding-bottom: .3rem; gap: 1.6rem; }
+.lobby-rules-foot .field { flex: 0 0 22rem; }
+.lobby-rules-foot p { font-size: 1.1rem; line-height: 1.4; }
+
+/* ---- who fights ---- */
+
+.fighters { padding: 0; }
+.fighters > .pic-stage { position: absolute; inset: -6.2rem 0 -5rem; z-index: -1; }
+.clock { margin-left: auto; font-size: 3rem; line-height: 1; min-width: 4rem; text-align: right; color: var(--line); }
+.clock.soon { color: var(--orange); }
+.seen-band { --low: 6.6rem; --band: #1b3fc0; --band-lo: #102676; position: absolute; left: 0; right: 0; top: .2rem; height: 10.4rem; }
+.seen-band .pill { background: var(--ink); }
+.seen-band:has(.pill.remote) { --band: #b81a2c; --band-lo: #6d0d19; }
+.seen-band .band-face { right: 5rem; }
+.seen-band .band-words { bottom: .7rem; }
+.seen-band .band-name { font-size: 2.4rem; line-height: 2.5rem; }
+.seen-row { position: absolute; left: calc(var(--side) + 14rem); right: 9rem; bottom: .3rem; top: 0; display: flex; }
+.seen { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.seen .pic-body { height: 8.6rem; overflow: visible; }
+.seen .pic-body img { position: absolute; left: 50%; bottom: 0; width: 8.6rem; height: 8.6rem; margin-left: -4.3rem; }
+.seen-name { display: block; height: 1.5rem; overflow: hidden; text-align: center; font-size: 1.2rem; line-height: 1.5rem; }
+.seen.on .seen-name { background: var(--orange); color: var(--ink); }
+.fighter-row { position: absolute; left: var(--side); right: var(--side); top: 11.4rem; bottom: 4.7rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .8rem; }
+.fighter { --cut: .8rem; --face: linear-gradient(var(--deep), var(--ink)); display: flex; flex-direction: column; align-items: center; padding: .5rem .5rem .8rem; }
+.fighter-place { position: absolute; z-index: 1; left: -.3rem; top: -.5rem; width: 3rem; height: 3.4rem; display: none; place-items: center; font: 800 2.2rem/1 var(--f-head); padding-bottom: .1em; color: var(--ink); background: var(--orange); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.fighter-picture { position: relative; flex: 1; width: 100%; min-height: 0; }
+.fighter-picture .pic-body { position: absolute; inset: 0; }
+.fighter-picture .pic-item { position: absolute; right: 0; bottom: 0; width: 2.4rem; height: 2.4rem; }
+.fighter-name { width: 100%; height: 2rem; overflow: hidden; text-align: center; font-size: 1.5rem; line-height: 2rem; }
+.fighter .types { gap: .2rem; }
+.fighter .type { min-width: 0; padding: .1rem .5rem .24rem; font-size: 1rem; }
+.fighter.chosen { --edge: var(--orange); --rim: calc(var(--dot) * 4); }
+.fighter.chosen .fighter-place { display: grid; }
+.fighter.on { --edge: #fff; --rim: calc(var(--dot) * 4); --face: linear-gradient(#b34700, var(--ember)); }
+.fighter.not { filter: grayscale(1) brightness(.55); }
+.fighter-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 4rem; display: flex; align-items: center; gap: 1.6rem; padding: 0 var(--side); }
+.fighter-foot b { white-space: nowrap; }
+.fighter-foot .marks { height: 2.2rem; padding: .25rem; overflow: hidden; row-gap: 1rem; }      /* (what does not fit in one line is left out) */
+.fighter-foot > b { font-size: 1.9rem; -webkit-text-stroke: .35rem var(--ink); paint-order: stroke fill; }
+.fighter-foot .mark, .fighter-foot .making b { -webkit-text-stroke: .3rem var(--ink); paint-order: stroke fill; }
+
+/* ---- the score of the evening ---- */
+
+.evening-score { position: absolute; z-index: 2; right: var(--side); top: .8rem; display: flex; flex-direction: column; align-items: flex-end; -webkit-text-stroke: .3rem var(--ink); paint-order: stroke fill; }
+.evening-score span { font-size: 1.1rem; }
+.evening-score b { font-size: 6.4rem; line-height: .95; -webkit-text-stroke-width: .8rem; }
+.evening .band-one .troop { right: 17rem; }
+
+@media (max-aspect-ratio: 3/2) {
+  .lobby .corner .pic-trainer { height: 8.8rem; width: 6.6rem; }
+  .lobby .corner-one .pic-trainer { left: .4rem; }
+  .lobby .corner-two .pic-trainer { right: .4rem; }
+  .lobby .poster .versus-sign.below { top: 4.6rem; }
+  .lobby .poster .versus-sign.score { font-size: 4.4rem; }
+  .games { top: 3.2rem; }
+  .ready-sign { bottom: calc(100% + .7rem); font-size: 2.8rem; }
+  .corner-one .ready-sign { left: 2rem; }
+  .corner-two .ready-sign { right: 2rem; }
+  .speech { bottom: calc(100% + .5rem); max-width: 8.4rem; }
+  .speech.is + .ready-sign { visibility: hidden; }
+  .corner-one .speech { left: 4.4rem; }
+  .corner-two .speech { right: 4.4rem; }
+  .awaited-code { font-size: 3.1rem; letter-spacing: .03em; }
+  .awaited .corner-team { white-space: normal; }
+  .awaiting { right: 0; bottom: calc(100% + 1.6rem); width: 9.6rem; }
+  .awaiting b { font-size: 1.5rem; line-height: 1.7rem; }
+  .fighter-row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fighter { display: grid; grid-template: "picture name" 1fr "picture types" auto / 5.4rem minmax(0, 1fr); column-gap: .3rem; padding: .3rem .5rem .8rem .3rem; }
+  .fighter-picture { grid-area: picture; height: 100%; }
+  .fighter-picture .pic-item { width: 1.8rem; height: 1.8rem; }
+  .fighter-name { grid-area: name; align-self: end; font-size: 1.35rem; }
+  .fighter .types { grid-area: types; justify-content: center; }
+  [data-name=lobby-fighters] .hint:has(.sign-x) { display: none; }
+  .fighter-foot .marks { display: none; }
+  .seen-row { left: calc(var(--side) + 11rem); right: 5rem; }
+  .seen .pic-body { height: 6rem; }
+  .seen .pic-body img { width: 6rem; height: 6rem; margin-left: -3rem; }
+}

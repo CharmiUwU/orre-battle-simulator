@@ -1,0 +1,106 @@
+{
+ "about": "Our names for the forms, written as in Showdown's teams. rows: forms that are a Pokemon of their own for the game. numbers in the Switch games: the forms of a Pokemon there, from 1 on. giant: who has a Gigantamax form. battle, item, look: the other looks of a Pokemon, in the order of the form numbers from 1 on (or by number), without its name in front: battle = only in a battle, item = by the item it holds, look = the same Pokemon in another look",
+ "rows": [
+  "Deoxys-Attack", "Deoxys-Defense", "Deoxys-Speed", "Wormadam-Sandy", "Wormadam-Trash", "Rotom-Heat", "Rotom-Wash", "Rotom-Frost", "Rotom-Fan",
+  "Rotom-Mow", "Giratina-Origin", "Shaymin-Sky", "Basculin-Blue-Striped", "Tornadus-Therian", "Thundurus-Therian", "Landorus-Therian",
+  "Kyurem-Black", "Kyurem-White", "Meowstic-F", "Pumpkaboo-Small", "Pumpkaboo-Large", "Pumpkaboo-Super", "Gourgeist-Small", "Gourgeist-Large",
+  "Gourgeist-Super", "Hoopa-Unbound", "Rattata-Alola", "Raticate-Alola", "Raichu-Alola", "Sandshrew-Alola", "Sandslash-Alola", "Vulpix-Alola",
+  "Ninetales-Alola", "Diglett-Alola", "Dugtrio-Alola", "Meowth-Alola", "Persian-Alola", "Geodude-Alola", "Graveler-Alola", "Golem-Alola",
+  "Grimer-Alola", "Muk-Alola", "Exeggutor-Alola", "Marowak-Alola", "Lycanroc-Midnight", "Lycanroc-Dusk", "Rockruff-Dusk", "Oricorio-Pom-Pom",
+  "Oricorio-Pa'u", "Oricorio-Sensu", "Necrozma-Dusk-Mane", "Necrozma-Dawn-Wings", "Zygarde-10%", "Greninja-Bond", "Meowth-Galar", "Growlithe-Hisui",
+  "Arcanine-Hisui", "Ponyta-Galar", "Rapidash-Galar", "Slowpoke-Galar", "Slowbro-Galar", "Farfetch'd-Galar", "Voltorb-Hisui", "Electrode-Hisui",
+  "Weezing-Galar", "Mr. Mime-Galar", "Tauros-Paldea-Aqua", "Tauros-Paldea-Blaze", "Tauros-Paldea-Combat", "Articuno-Galar", "Zapdos-Galar",
+  "Moltres-Galar", "Typhlosion-Hisui", "Wooper-Paldea", "Slowking-Galar", "Qwilfish-Hisui", "Sneasel-Hisui", "Corsola-Galar", "Zigzagoon-Galar",
+  "Linoone-Galar", "Dialga-Origin", "Palkia-Origin", "Samurott-Hisui", "Lilligant-Hisui", "Basculin-White-Striped", "Darumaka-Galar",
+  "Darmanitan-Galar", "Yamask-Galar", "Zorua-Hisui", "Zoroark-Hisui", "Stunfisk-Galar", "Braviary-Hisui", "Sliggoo-Hisui", "Goodra-Hisui",
+  "Avalugg-Hisui", "Decidueye-Hisui", "Toxtricity-Low-Key", "Indeedee-F", "Urshifu-Rapid-Strike", "Calyrex-Ice", "Calyrex-Shadow",
+  "Ursaluna-Bloodmoon", "Basculegion-F", "Enamorus-Therian", "Oinkologne-F", "Squawkabilly-White", "Squawkabilly-Yellow", "Ogerpon-Cornerstone",
+  "Ogerpon-Hearthflame", "Ogerpon-Wellspring", "Squawkabilly-Blue", "Maushold-Four", "Tatsugiri-Droopy", "Tatsugiri-Stretchy",
+  "Dudunsparce-Three-Segment", "Gimmighoul-Roaming", "Zarude-Dada", "Zacian-Crowned", "Zamazenta-Crowned", "Palafin-Hero"
+ ],
+ "numbers in the Switch games": {
+  "Rattata": ["Alola"], "Raticate": ["Alola"], "Raichu": ["Alola"], "Sandshrew": ["Alola"], "Sandslash": ["Alola"], "Vulpix": ["Alola"],
+  "Ninetales": ["Alola"], "Diglett": ["Alola"], "Dugtrio": ["Alola"], "Meowth": ["Alola", "Galar"], "Persian": ["Alola"], "Growlithe": ["Hisui"],
+  "Arcanine": ["Hisui"], "Geodude": ["Alola"], "Graveler": ["Alola"], "Golem": ["Alola"], "Ponyta": ["Galar"], "Rapidash": ["Galar"], "Slowpoke": ["Galar"],
+  "Slowbro": [null, "Galar"], "Farfetch'd": ["Galar"], "Grimer": ["Alola"], "Muk": ["Alola"], "Voltorb": ["Hisui"], "Electrode": ["Hisui"],
+  "Exeggutor": ["Alola"], "Marowak": ["Alola"], "Weezing": ["Galar"], "Mr. Mime": ["Galar"], "Tauros": ["Paldea-Combat", "Paldea-Blaze", "Paldea-Aqua"],
+  "Articuno": ["Galar"], "Zapdos": ["Galar"], "Moltres": ["Galar"], "Typhlosion": ["Hisui"], "Wooper": ["Paldea"], "Slowking": ["Galar"],
+  "Qwilfish": ["Hisui"], "Sneasel": ["Hisui"], "Corsola": ["Galar"], "Zigzagoon": ["Galar"], "Linoone": ["Galar"], "Deoxys": ["Attack", "Defense", "Speed"],
+  "Wormadam": ["Sandy", "Trash"], "Rotom": ["Heat", "Wash", "Frost", "Fan", "Mow"], "Dialga": ["Origin"], "Palkia": ["Origin"], "Giratina": ["Origin"],
+  "Shaymin": ["Sky"], "Samurott": ["Hisui"], "Lilligant": ["Hisui"], "Basculin": ["Blue-Striped", "White-Striped"], "Darumaka": ["Galar"],
+  "Darmanitan": [null, "Galar", "Galar-Zen"], "Yamask": ["Galar"], "Zorua": ["Hisui"], "Zoroark": ["Hisui"], "Stunfisk": ["Galar"], "Braviary": ["Hisui"],
+  "Tornadus": ["Therian"], "Thundurus": ["Therian"], "Landorus": ["Therian"], "Kyurem": ["White", "Black"], "Greninja": ["Bond"], "Meowstic": ["F"],
+  "Sliggoo": ["Hisui"], "Goodra": ["Hisui"], "Pumpkaboo": ["Small", "Large", "Super"], "Gourgeist": ["Small", "Large", "Super"], "Avalugg": ["Hisui"],
+  "Zygarde": ["10%"], "Hoopa": ["Unbound"], "Decidueye": ["Hisui"], "Oricorio": ["Pom-Pom", "Pa'u", "Sensu"], "Rockruff": ["Dusk"],
+  "Lycanroc": ["Midnight", "Dusk"], "Necrozma": ["Dusk-Mane", "Dawn-Wings"], "Toxtricity": ["Low-Key"], "Indeedee": ["F"], "Zacian": ["Crowned"],
+  "Zamazenta": ["Crowned"], "Urshifu": ["Rapid-Strike"], "Zarude": ["Dada"], "Calyrex": ["Ice", "Shadow"], "Ursaluna": ["Bloodmoon"], "Basculegion": ["F"],
+  "Enamorus": ["Therian"], "Oinkologne": ["F"], "Maushold": ["Four"], "Squawkabilly": ["Blue", "Yellow", "White"], "Palafin": ["Hero"],
+  "Tatsugiri": ["Droopy", "Stretchy"], "Dudunsparce": ["Three-Segment"], "Gimmighoul": ["Roaming"], "Ogerpon": ["Wellspring", "Hearthflame", "Cornerstone"]
+ },
+ "stats of another form": {"minior": 7},
+ "hidden ability of another form": {"zygarde": 3, "zygarde10": 2},
+ "a row only in battle": {"palafinhero": "palafin"},
+ "facts": {
+  "castformsunny": {"types": ["fire"]}, "castformrainy": {"types": ["water"]}, "castformsnowy": {"types": ["ice"]}, "greninjaash": {"stats": [72, 145, 67, 153, 71, 132]}
+ },
+ "evolved from": {
+  "raichualola": "pikachu", "exeggutoralola": "exeggcute", "marowakalola": "cubone", "typhlosionhisui": "quilava", "samurotthisui": "dewott", "lilliganthisui": "petilil",
+  "braviaryhisui": "rufflet", "avalugghisui": "bergmite", "decidueyehisui": "dartrix", "sliggoohisui": "goomy", "wormadamsandy": "burmy", "wormadamtrash": "burmy"
+ },
+ "giant": [
+  "Venusaur", "Charizard", "Blastoise", "Butterfree", "Pikachu", "Meowth", "Machamp", "Gengar", "Kingler", "Lapras", "Eevee", "Snorlax", "Garbodor",
+  "Melmetal", "Rillaboom", "Cinderace", "Inteleon", "Corviknight", "Orbeetle", "Drednaw", "Coalossal", "Flapple", "Appletun", "Sandaconda",
+  "Toxtricity", "Toxtricity-Low-Key", "Centiskorch", "Hatterene", "Grimmsnarl", "Alcremie", "Copperajah", "Duraludon", "Urshifu",
+  "Urshifu-Rapid-Strike"
+ ],
+ "battle": {
+  "Castform": ["Sunny", "Rainy", "Snowy"],
+  "Cherrim": ["Sunshine"],
+  "Darmanitan": ["Zen"],
+  "Meloetta": ["Pirouette"],
+  "Aegislash": ["Blade"],
+  "Wishiwashi": ["School"],
+  "Minior": {"7": "Red", "8": "Orange", "9": "Yellow", "10": "Green", "11": "Blue", "12": "Indigo", "13": "Violet"},
+  "Mimikyu": ["Busted"],
+  "Cramorant": ["Gulping", "Gorging"],
+  "Eiscue": ["Noice"],
+  "Morpeko": ["Hangry"],
+  "Zygarde": {"4": "Complete"},
+  "Terapagos": ["Terastal", "Stellar"],
+  "Darmanitan-Galar": ["Zen"],
+  "Greninja-Bond": ["Greninja-Ash"]
+ },
+ "item": {
+  "Arceus": [
+   "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon",
+   "Dark", "Fairy"
+  ],
+  "Silvally": [
+   "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon",
+   "Dark", "Fairy"
+  ],
+  "Genesect": ["Douse", "Shock", "Burn", "Chill"]
+ },
+ "look": {
+  "Pikachu": ["Original", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Partner"],
+  "Unown": [
+   "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Exclamation",
+   "Question"
+  ],
+  "Burmy": ["Sandy", "Trash"],
+  "Shellos": ["East"],
+  "Gastrodon": ["East"],
+  "Deerling": ["Summer", "Autumn", "Winter"],
+  "Sawsbuck": ["Summer", "Autumn", "Winter"],
+  "Keldeo": ["Resolute"],
+  "Vivillon": [
+   "Polar", "Tundra", "Continental", "Garden", "Elegant", "Meadow", "Modern", "Marine", "Archipelago", "High-Plains", "Sandstorm", "River", "Monsoon",
+   "Savanna", "Sun", "Ocean", "Jungle", "Fancy", "Pokeball"
+  ],
+  "Flabébé": ["Yellow", "Orange", "Blue", "White"],
+  "Floette": ["Yellow", "Orange", "Blue", "White", "Eternal"],
+  "Florges": ["Yellow", "Orange", "Blue", "White"],
+  "Furfrou": ["Heart", "Star", "Diamond", "Debutante", "Matron", "Dandy", "La-Reine", "Kabuki", "Pharaoh"],
+  "Magearna": ["Original"]
+ }
+}

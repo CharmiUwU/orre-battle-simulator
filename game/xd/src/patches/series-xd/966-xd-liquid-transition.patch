@@ -1,0 +1,33 @@
+# port: the liquid transition into a battle reads the row above as source[x - rowStride], where rowStride is unsigned: on the console the sum wraps at
+# 32 bits and lands on the row. Clang 20 and later take an unsigned index as never negative, so with 64-bit addresses the same read went 48 GiB past the
+# array and the game stopped at the start of such a battle. The offset is signed now. None of the game's own battles asks for this transition (rows 4 and
+# 13 of fight_encount_wipe_data); one that does must not stop the game.
+--- a/src/game/pxdvs/app/fade/fade_fluid.cpp
++++ b/src/game/pxdvs/app/fade/fade_fluid.cpp
+@@ -362,7 +362,7 @@
+             destination[x].z =
+                 GC_FUSED(accel, source[x].z) + damping * destination[x].z +
+                 GC_FUSED(neighbor, (source[x + 1].z + source[x - 1].z + source[x + rowStride].z +
+-                            source[x - rowStride].z));
++                            source[x - (s32)rowStride].z));
+         }
+     }
+     _fadeFluidSw = 1 - _fadeFluidSw;
+@@ -424,7 +424,7 @@
+             destination[x].z =
+                 GC_FUSED(accel, source[x].z) + damping * destination[x].z +
+                 GC_FUSED(neighbor, (source[x + 1].z + source[x - 1].z + source[x + rowStride].z +
+-                            source[x - rowStride].z));
++                            source[x - (s32)rowStride].z));
+         }
+     }
+ 
+@@ -438,7 +438,7 @@
+ 
+         for (x = 1; x < work->columns; x++) {
+             velocityX[x].x = height[x - 1].z - height[x + 1].z;
+-            velocityX[x].y = height[x - rowStride].z - height[x + rowStride].z;
++            velocityX[x].y = height[x - (s32)rowStride].z - height[x + rowStride].z;
+             velocityY[x].z = height[x + 1].z - height[x - 1].z;
+         }
+     }

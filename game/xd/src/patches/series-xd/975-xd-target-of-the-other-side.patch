@@ -1,0 +1,26 @@
+# The sign that chooses a move's target starts at the places of side 1. For a person who plays that side (the second of two at one
+# machine, a room's guest) those are their own Pokemon, and a mere A aimed every move at the partner.
+diff --git a/src/game/menuFight.cpp b/src/game/menuFight.cpp
+index 17e680b..5597ca1 100644
+--- a/src/game/menuFight.cpp
++++ b/src/game/menuFight.cpp
+@@ -1193,6 +1193,19 @@ s32 menuFightOpenTarget(TargetArg* arg, s32 b, s32 c)
+                     cursor = 0;
+                 }
+             }
++#ifdef COLO_XD
++            /* port: a person on the other side (the second of two at one machine, a room's guest): the places above are their own
++             * Pokemon's, so the sign starts at the first of theirs to aim at: a foe, or else the partner (the order of the entries) */
++            if (arg->user && !fightTargetIsHostSide(PC_PTR(void*, arg->user), (u8)fightFloor_GetFightType(0))) {
++                for (i = 0; i < 3; i++) {
++                    item = targetItemID(arg->entry[i].menuId);
++                    if (item != 0) {
++                        cursor = menuGetCursorFromItemID(0x5c, item);
++                        break;
++                    }
++                }
++            }
++#endif
+             result = menuOpenCustom(0x5c, 0, &cursor, 0, c, 1, arg);
+             switch (result) {
+             case 0x13a:
