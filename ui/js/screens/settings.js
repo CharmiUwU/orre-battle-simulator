@@ -26,7 +26,7 @@
       } });
       const trainer = UI.field({ label: 'Trainer', value: (World.trainer(me.trainer) || {}).name, say: 'Who stands there for you in battle.', click: async () => {
         const id = await UI.go('cast', { value: me.trainer });
-        if (id) { me.trainer = id; set('trainer', id); trainer.set((World.trainer(id) || {}).name); pose(); }
+        if (id) { me.trainer = id; set('trainer', id); me.name = Battles.me().name; name.set(me.name); trainer.set((World.trainer(id) || {}).name); pose(); }
       } });
       root.classList.add('settings');
       root.append(

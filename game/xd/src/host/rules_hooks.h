@@ -72,6 +72,9 @@ static u32 r9m_power_mul(const Battler* a, const Battler* d, u32 move, u32 type)
 static void r9m_stats(const Battler* a, u32 move, u32* attack, int* astage);
 static u32 r9m_type(gptr attacker, u32 n, u32 type);
 static u32 r9m_category(u32 n, u32 category);
+static void r9m_taken(gptr attacker, u32 move);   /* (an ability of its target has taken it) */
+static u32 r9m_bind_message(u32 move);   /* (0: none of its own) */
+static int late_dusted(gptr attacker, gptr defender);   /* (its added effect stays away from the target) */
 static u32 r9m_effectiveness(gptr target, u32 type, u32 e);
 static u32 r9m_accuracy(gptr attacker, u32 n);
 static int r9m_priority(gptr out, u32 move);

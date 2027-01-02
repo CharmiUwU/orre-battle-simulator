@@ -99,7 +99,7 @@
         group = now ? now.group : kind.groups()[0].id;
         found = h('b');
         const count = id => kind.items().filter(one => one.group === id).length;
-        tabs = UI.tabs({ items: [['all', 'All', kind.items().length], ...kind.groups().map(one => [one.id, one.name.length > 20 ? 'Far Regions' : one.name, count(one.id)]), ['liked', 'Favourites']], value: group, change: id => { group = id; words = ''; fill(shown && shown.id); } });
+        tabs = UI.tabs({ items: [['all', 'All', kind.items().length], ...kind.groups().map(one => [one.id, one.name, count(one.id)]), ['liked', 'Favourites']], value: group, change: id => { group = id; words = ''; fill(shown && shown.id); } });
         grid = h('div.venues.scroll', { data: { group: 'venues' } });
         preview = h('div.preview-picture'); about = h('div.preview-words');
         root.classList.add('selector', kind.look);

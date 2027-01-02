@@ -84,7 +84,7 @@ class Player {
   get view() { return this.game && this.game.lobby ? this.game.lobby.view() : {}; }
   do(action) { this.game.lobby.input(action); }
 }
-const HELLO = name => ({ name, build: 'xd-battle-11101', version: '1', launcher: '1', party: [25, 150, 130, 143, 94, 149] });
+const HELLO = name => ({ name, build: 'xd-battle-11102', version: '1', launcher: '1', party: [25, 150, 130, 143, 94, 149] });
 
 async function evening(folder, options, story) {
   const online = require(path.join(folder, 'online.js')), server = await rooms(options), winner = options.winner || (() => 0), players = [0, 1, 2].map(() => new Player(online, server.url, winner)), [host, guest, watcher] = players, runs = [];

@@ -142,6 +142,12 @@ class Simulator(unittest.TestCase):
                 self.build(self.dir / f'run-{runs}')
             self.assertEqual(self.runs(), runs)
 
+    def test_every_game_is_read_once(self):
+        simulator.READ.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            simulator.stages.Stages({'usum': self.dir / 'xd.iso'}, self.work, 1).token('11g-mega')
+        self.assertEqual(list(simulator.READ), [self.dir / 'xd.iso'])          # (the checksum that a conversion of Spectacle 11n asked for is there for our own)
+
     def test_a_stopped_build_goes_on(self):
         self.work.mkdir()
         (self.work / 'stop').touch()

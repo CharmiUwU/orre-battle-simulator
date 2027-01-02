@@ -15,7 +15,7 @@ Already playing [Orre Spectacle 11n](https://github.com/CharmiUwU/orre-spectacle
 
 ## 2. Get the simulator and its tools
 
-Download `Orre-Battle-Simulator-1.0.zip` and `SHA256SUMS` from the [release page](https://github.com/CharmiUwU/orre-battle-simulator/releases). `shasum -a 256 Orre-Battle-Simulator-1.0.zip` has to print the number that stands in `SHA256SUMS`.
+Download `Orre-Battle-Simulator-1.0.1.zip` and `SHA256SUMS` from the [release page](https://github.com/CharmiUwU/orre-battle-simulator/releases). `shasum -a 256 Orre-Battle-Simulator-1.0.1.zip` has to print the number that stands in `SHA256SUMS`.
 
 Extract the ZIP into a folder of its own with plenty of room, for example `Simulator` in your home folder. The builder puts the work folder and the finished simulator beside the extracted folder. Use a short path without semicolons.
 
@@ -111,7 +111,20 @@ All trainers of Colosseum and XD are in the simulator anyway. Whoever has models
 3. Build again with the same command and the same work folder.
 4. Choose **Update game** in the launcher.
 
-For online battles both players need the same version.
+For online battles both players need the same version: 1.0 and 1.0.1 do not meet in a room.
+
+### New in 1.0.1
+
+Your teams, settings and progress from 1.0 go on.
+
+- **Supercell Slam** hits Ghost types. If the target is immune to it, or an ability like Volt Absorb or Motor Drive takes it, its user crashes.
+- **Axe Kick and Supercell Slam** say that the target is not affected before their user crashes.
+- **Synchronize** passes bad poison on as bad poison.
+- **Hyperspace Fury** fails for every Pokémon but Hoopa Unbound.
+- **Stoked Sparksurfer** does not paralyze any more through Safeguard, Misty Terrain, Shield Dust or a Covert Cloak.
+- **Snap Trap, Thunder Cage and Infestation** have their own message when they bind a target.
+- **Perish Song:** the computer opponent sees when its Pokémon is going to faint at the end of the turn.
+- **Menu:** the tabs of the trainers have the right names, and the name in the settings changes with the trainer. If you do not have one of the optional trainers, Michael or Wes is seen in their place before and after an online battle as well.
 
 ## Back to the normal XD
 

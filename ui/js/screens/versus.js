@@ -11,7 +11,7 @@
       const state = o.party && o.party[i];
       return o.hidden && !state ? { unknown: true } : Object.assign({}, one, { hp: state ? state.hp / (state.max || 1) : o.out ? 0 : undefined });
     });
-    return h('div.band.band-' + (n ? 'two' : 'one'), h('i.band-stripes'), h('i.band-face'), o.trainer && UI.trainer(o.trainer, { flip: !!n }), UI.troop(team, { flip: !n }),
+    return h('div.band.band-' + (n ? 'two' : 'one'), h('i.band-stripes'), h('i.band-face'), o.trainer && UI.trainer(World.stands(o.trainer, n), { flip: !!n }), UI.troop(team, { flip: !n }),
       h('div.band-words', h('span.pill.' + (o.who || 'human'), { text: PILL[n][o.who] || PILL[n].human }), h('span.band-name', UI.fit(h('b', { text: o.name }))), h('span.band-title', { text: o.title || '' }), extra));
   };
 

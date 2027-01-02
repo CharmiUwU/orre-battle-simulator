@@ -28,7 +28,7 @@ import spectacle
 from tools import stages                    # (this and the next are the 11n kit's, in spectacle/)
 from tools.common import CONVERTERS, PINS, clone, copy_dir, files, input_digest, require, seal, sha, source, stop_with_us, verify, write_json
 
-VERSION = '1.0'
+VERSION = '1.0.1'
 
 
 class Converter(NamedTuple):
@@ -56,7 +56,7 @@ def read(path):
     return READ[path]
 
 
-spectacle.input_digest = read
+spectacle.input_digest = stages.input_digest = read
 
 
 def digest(rows):

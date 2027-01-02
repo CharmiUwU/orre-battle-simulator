@@ -13,7 +13,7 @@
   async function hello() {
     const venues = await file('../own/venues.json'), cast = await file('../own/cast.json');
     tell('hello', {
-      version: '1.0', online: asked.get('mock') === 'online', pads: 1, save: saves,
+      version: '1.0.1', online: asked.get('mock') === 'online', pads: 1, save: saves,
       settings: { musicVolume: 80, soundVolume: 90, battleSpeed: 1, fullscreen: false },
       arenas: (venues ? venues.stages : []).map(s => ({ id: s.id, name: s.name, place: s.place, added: s.id > 63 })),
       trainers: (cast ? cast.trainers : []).map(t => ({ id: t.id, name: t.name, group: t.group })),

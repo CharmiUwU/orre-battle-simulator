@@ -62,7 +62,7 @@ void colo_sight_pokemon(gptr out, SightSay say, void* to)
     if (has_joutai(out, SJ_BOUND)) { const int usual = 5 - joutai_now(out, SJ_BOUND); say(to, "bound", usual > 1 ? usual : 1); }
     sight_say(say, to, "yawn", sight_joutai(out, SJ_YAWN));
     sight_say(say, to, "taunt", sight_joutai(out, SJ_TAUNT));
-    if (has_joutai(out, SJ_PERISH)) say(to, "perish", sight_joutai(out, SJ_PERISH) + 1);   /* (the turn it falls in too) */
+    if (has_joutai(out, SJ_PERISH)) say(to, "perish", joutai_turns(out, SJ_PERISH) - joutai_now(out, SJ_PERISH) + 1);   /* (the turn it falls in too: 1 is the last) */
     if (has_joutai(out, SJ_ENCORE)) { say(to, "encore", sight_joutai(out, SJ_ENCORE)); say(to, "encore_slot", (int)fightOutPokemonGetBuffJoutaiDataId(out, SJ_ENCORE)); }
     if (has_joutai(out, SJ_DISABLE)) {
         const u32 move = fightOutPokemonGetIdBuffJoutaiDataId(out, SJ_DISABLE);

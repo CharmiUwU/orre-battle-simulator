@@ -19,6 +19,7 @@ static struct {
     u8 all_out;         /* Fickle Beam with twice its power */
     u8 side_arm;        /* Shell Side Arm this time: 1 physical, 2 special */
     u8 falls;           /* Make It Rain hit: its user's Sp. Atk falls when it is over */
+    u8 crashes;         /* a kick that an ability took: its user crashes when it is over */
     gptr second;        /* Dragon Darts: who the second one flies at */
     u16 aimed_row; u8 aimed;   /* a row whose target is another while its move runs (Expanding Force), and its own target */
 } r9m;
@@ -98,6 +99,16 @@ static int r9m_effect_thaws(u32 effect)
 }
 
 /* ---- pieces ---- */
+/* what is said as a move binds its target: the game's list knows only its own, and would name Sand Tomb */
+static u32 r9m_bind_message(u32 move)
+{
+    switch (g6_national(move)) {
+    case N_INFESTATION: return MSG(M6_INFESTATION);
+    case N_SNAP_TRAP: return MSG(M9A_SNAP_TRAP);
+    case N_THUNDER_CAGE: return MSG(M9A_THUNDER_CAGE);
+    }
+    return 0;
+}
 static u32 late_now(gptr attacker) { return g6_national(fightOutPokemonGetUseWazaDataId(attacker) & 0xFFFF); }
 static int late_grounded(gptr out) { return out && g6_is_grounded(out); }
 /* a roll against an added effect's chance that the row has no room for (the second of two), with Serene Grace */
@@ -410,20 +421,24 @@ static int r9m_charging(gptr attacker, u32 effect)   /* (two_turn_charging: whet
 /* a kick that hurts its user when it does not hit (Axe Kick, Supercell Slam), as Hi Jump Kick's does */
 static void late_build_crash(const G6Move* m)
 {
-    enum { MISS = 46 };
+    enum { MISS = 46, IMMUNE, CRASH };
     (void)m;
     ws_check_attack_allowed();
     ws_check_accuracy(L(MISS), 0);
     ws_announce_move();
     ws_consume_pp();
-    ws_ext(X6_IMMUNE_CRASH); ws_to(L(MISS + 1));
+    ws_ext(X6_IMMUNE_CRASH); ws_to(L(IMMUNE));
     ws_hit_damage(g6_after_hit);
+    ws_label(IMMUNE);
+    ws_wait_frames(0x20);
+    ws_print_message(GM_DOESNT_AFFECT);
+    ws_jump(L(CRASH));
     ws_label(MISS);
     ws_announce_move();
     ws_consume_pp();
-    ws_label(MISS + 1);
     ws_wait_frames(0x20);
     ws_print_result_message();
+    ws_label(CRASH);
     ws_wait_message(0x40);
     ws_ext(X6_CRASH); ws_to(S_MOVE_END);
 }
@@ -706,19 +721,29 @@ static void r9m_move_starts(gptr attacker, u32 move)
         wazaSetStatus(0, move, 5, 0, AT_BOTH);
     }
 }
+/* Volt Absorb, Motor Drive, Lightning Rod and the rest take a move with a script of their own, after which Supercell Slam (or an older kick
+ * that Electrify made Electric) has still missed */
+static void r9m_taken(gptr attacker, u32 move)
+{
+    enum { N_JUMP_KICK = 26, N_HI_JUMP_KICK = 136 };
+    const u32 n = g6_national(move);
+    if (!r9m_on() || g6z_active(attacker) || g8d_max_active(attacker)) return;   /* (the Z-Move or Max Move made from one does not crash) */
+    if (n == N_SUPERCELL_SLAM || n == N_AXE_KICK || n == N_JUMP_KICK || n == N_HI_JUMP_KICK) r9m.crashes = 1;
+}
 static void r9m_move_ends(gptr attacker)
 {
     const u32 n = r9m.used;
-    const int falls = r9m.falls;
+    const int falls = r9m.falls, crashes = r9m.crashes;
     late_row_back();
     memset(&r9m, 0, sizeof r9m);
-    if (!n || !attacker || !r9_out(attacker)) return;
+    if ((!n && !crashes) || !attacker || !r9_out(attacker)) return;
     Battler a; read_battler(attacker, &a);
     if (falls) g8d_stat(attacker, 4, -1);
     if (n == N_HOWL && r9_out(r9_partner(attacker))) g8d_stat(r9_partner(attacker), 1, 1);
     if (n == N_DEFOG) late_terrain_ends();
     /* half of its user's HP, whether it hit or not (Steel Beam, Mind Blown), or as the recoil of a hit (Chloroblast) */
     build_scripts();
+    if (crashes && a.ability != AB_MAGIC_GUARD) late_loses(attacker, a.max_hp / 2, s6_crash);
     if ((n == N_STEEL_BEAM || n == N_MIND_BLOWN) && a.ability != AB_MAGIC_GUARD) late_loses(attacker, (a.max_hp + 1) / 2, s_life_orb);
     if (n == N_CHLOROBLAST && g4.landed && g4.dealt && a.ability != AB_MAGIC_GUARD && a.ability != AB_ROCK_HEAD) late_loses(attacker, (a.max_hp + 1) / 2, s_struggle);
 }

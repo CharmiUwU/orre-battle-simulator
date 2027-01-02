@@ -286,7 +286,7 @@
       el.classList.toggle('trouble', trouble && one.here);
       if (el.dataset.state === state) return;
       el.dataset.state = state;
-      if (el.figure.dataset.of !== one.trainer) { el.figure.dataset.of = one.trainer; UI.exchange(el.figure, ...(one.trainer ? [UI.trainer(one.trainer)] : [])); }
+      if (el.figure.dataset.of !== one.trainer) { el.figure.dataset.of = one.trainer; UI.exchange(el.figure, ...(one.trainer ? [UI.trainer(World.stands(one.trainer, n))] : [])); }
       UI.exchange(el.plate, h('span.pill' + (n ? '.remote' : ''), { text: 'P' + (n + 1) }), h('span.you', { text: own ? 'You' : '' }), h('span.corner-name', UI.fit(h('b', { text: one.name }))), h('span.corner-team', { text: [!trouble && one.here && title !== 'Trainer' && title, line].filter(Boolean).join(' · ') }),
         h('span.corner-six', Array.from({ length: size }, (_, i) => (members && !secret ? UI.face(members[i] && UI.looks(members[i])) : h('span.face.unknown', h('span.octa', h('b', { text: '?' })))))));
     }

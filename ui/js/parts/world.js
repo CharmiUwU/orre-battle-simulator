@@ -24,6 +24,8 @@
     stages: [], groups: [], kinds: new Map(), times: new Map(), music: [], trainers: [], cast: [],
     stage: id => stages.get(+id),
     trainer: id => trainers.get(id),
+    /* Who is seen on a side. Somebody who is not here (the other player of a room may have a pack that is not) is Michael or Wes, as in the battle. */
+    stands: (id, side) => (!id || trainers.has(id) ? id : side ? 'hero:wes' : 'hero:michael'),
     song: id => songs.get(+id),
     short,
 

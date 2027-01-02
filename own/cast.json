@@ -6,8 +6,8 @@
 {"id":"cipher", "name":"Cipher", "text":"Heads, admins and their peons"},
 {"id":"snagem", "name":"Team Snagem", "text":"Bald, loud and proud of it"},
 {"id":"mountain", "name":"Mt. Battle", "text":"Leaders and masters of the mountain"},
-{"id":"colosseum", "name":"Trainers of Colosseum", "text":"The people of the desert"},
-{"id":"xd", "name":"Trainers of XD", "text":"The same desert, five years later"},
+{"id":"colosseum", "name":"Colosseum", "text":"The people of the desert"},
+{"id":"xd", "name":"XD", "text":"The same desert, five years later"},
 {"id":"masters", "name":"Pokémon Masters", "text":"Guests from the other regions"}
 ],
 "trainers":[

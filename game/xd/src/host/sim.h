@@ -17,7 +17,7 @@ extern "C" {
 #endif
 
 #define ORRE_SIM_NAME "Orre Battle Simulator"
-#define ORRE_SIM_VERSION "1.0"
+#define ORRE_SIM_VERSION "1.0.1"
 
 /* ---- sim_store.m ---- */
 int orre_prepare(void);                             /* before anything else of the program; 0: it cannot run (stderr says why) */
